@@ -1,0 +1,24 @@
+# --- computer vision ---
+opencv-contrib-python>=4.9        # superset of opencv-python; also what MediaPipe requires
+mediapipe>=0.10.14                # Tasks API (FaceLandmarker)
+ultralytics>=8.2                  # YOLO (pulls in torch)
+numpy>=1.26
+# --- machine learning ---
+torch>=2.2                        # LSTM (CPU is fine; see README for CPU-only wheels)
+scikit-learn>=1.4
+joblib>=1.3
+pandas>=2.1
+shap>=0.45                        # offline explainability report
+matplotlib>=3.8
+# --- backend ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-dotenv>=1.0                # loads .env (emergency e-mail/SMS settings)
+sqlalchemy>=2.0
+psycopg2-binary>=2.9              # only needed for PostgreSQL
+# --- alerts (optional; the dashboard can speak alerts itself) ---
+pyttsx3>=2.90
+# --- tests ---
+pytest>=8.0
+httpx>=0.27

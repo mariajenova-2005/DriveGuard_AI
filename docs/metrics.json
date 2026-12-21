@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "data": "synthetic (200 episodes)",
+    "horizon_s": 3.0,
+    "seq_len": 20,
+    "test_windows": 17250,
+    "unit": "risk points (0-100)"
+  },
+  "results": {
+    "persistence": {
+      "mae": 7.990298748016357,
+      "rmse": 11.459882736206055,
+      "r2": 0.6686965823173523,
+      "high_precision": 0.6347785108388313,
+      "high_recall": 0.6268031642624476,
+      "critical_precision": 0.36797752808988765,
+      "critical_recall": 0.36694677871148457
+    },
+    "linear_trend": {
+      "mae": 10.158945083618164,
+      "rmse": 14.315714836120605,
+      "r2": 0.4829986095428467,
+      "high_precision": 0.553206002728513,
+      "high_recall": 0.7547696603071196,
+      "critical_precision": 0.2643805309734513,
+      "critical_recall": 0.6694677871148459
+    },
+    "random_forest": {
+      "mae": 6.411370814598116,
+      "rmse": 8.971903219993095,
+      "r2": 0.7969351361948875,
+      "high_precision": 0.8043613707165109,
+      "high_recall": 0.6007445323406235,
+      "critical_precision": 0.6493506493506493,
+      "critical_recall": 0.1400560224089636,
+      "train_s": 46.994335651397705
+    },
+    "lstm": {
+      "mae": 5.451408386230469,
+      "rmse": 7.957366466522217,
+      "r2": 0.8402634263038635,
+      "high_precision": 0.8180300500834724,
+      "high_recall": 0.6840390879478827,
+      "critical_precision": 0.6666666666666666,
+      "critical_recall": 0.3641456582633053,
+      "train_s": 154.50920581817627
+    }
+  }
+}

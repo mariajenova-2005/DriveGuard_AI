@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: driveguard
+      POSTGRES_PASSWORD: driveguard
+      POSTGRES_DB: driveguard
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U driveguard"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://driveguard:driveguard@db:5432/driveguard
+      AUTOSTART: simulate            # change to 'camera' on Linux with a webcam device mounted
+      DRIVER_SOURCE: ${DRIVER_SOURCE:-0}
+      ROAD_SOURCE: ${ROAD_SOURCE:-}
+    # Linux webcam passthrough (not available on Docker Desktop for Windows/macOS):
+    # devices: ["/dev/video0:/dev/video0"]
+    # Or mount video files:  volumes: ["./samples:/samples"]  and set DRIVER_SOURCE=/samples/driver.mp4
+
+volumes:
+  pgdata:

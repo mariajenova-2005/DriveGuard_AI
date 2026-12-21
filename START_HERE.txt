@@ -1,0 +1,50 @@
+DriveGuard AI - complete project (no login)
+===========================================
+Use this WHOLE folder. Do not mix it with older copies (that causes "Method not allowed").
+
+FIRST TIME (Windows, Command Prompt, inside this folder)
+  1) python -m venv venv
+  2) venv\Scripts\activate
+  3) pip install -r requirements.txt
+  4) python scripts\download_models.py      (YOLO + face model; the hand model is already included)
+
+RUN EVERY TIME
+  venv\Scripts\activate
+  python -m uvicorn backend.main:app --port 8000
+  Open http://localhost:8000 in Chrome and press Ctrl+F5.
+
+USE
+  - Dashboard: the default source is "Browser webcam" - press Start session, click Allow when Chrome asks for the camera.
+    You see your face with landmark dots, eye outlines (green = open, red = closed), a live EAR graph and an AWAKE/DROWSY badge.
+    Look at the camera normally for ~8 s (it learns YOUR open-eye level), then close your eyes for 2 s to test the alarm.
+    Other sources: "Simulated drive" (no camera) or "Server cameras" (OpenCV, camera index 0).
+  - Profile & documents: save your details + emergency contact once; upload RC book / licence by Camera or Gallery; download any time.
+  - Gestures (keys 1-6 also work as a test): thumbs up, open palm, wave (emergency), one finger, two fingers, pinch.
+  - Accident alert: wave / SOS button / collision / unresponsive driver -> countdown -> contact is alerted.
+    Cancel with I'M OK or two fingers.
+
+REAL ALERTS TO YOUR EMERGENCY CONTACT (optional, but needed to actually send)
+  Copy .env.example to a new file named .env, fill in the "Emergency alerts" lines (Gmail app password for e-mail,
+  Twilio for SMS), restart the server, then Profile -> "Send test alert now".
+
+CAMERA NOT OPENING? Close Zoom/Teams/other apps using it; Windows Settings > Privacy > Camera > allow desktop apps;
+  Chrome padlock > Camera > Allow; try camera index 1 in "Server cameras". Check: http://localhost:8000/api/diagnostics?cameras=1
+TEST FACE TRACKING ALONE:  python scripts\try_face.py     (press q to quit)
+TEST HAND TRACKING ALONE:  python scripts\try_hands.py     (press q to quit)
+RUN THE TESTS:             pytest -q
+
+NEW IN THIS VERSION
+  - Live 3D digital twin: your car follows the real lane offset, the traffic ahead appears at the real distance,
+    colours/rings/shake react to risk, hazard lights in emergency mode. A 3D head mirrors your head turn, eyes, yawns and phone use.
+    (When no session is running the camera orbits the car. Needs a browser with WebGL: Chrome/Edge.)
+  - Safety score + grade, attentive streak, 6 unlockable badges (saved in the browser).
+  - Fatigue & break advisor (speaks a break reminder, links to nearby rest stops).
+  - Live event feed, trip summary with downloadable report when you stop a session.
+  - Hands-free voice commands (Chrome/Edge, needs internet): "help", "I'm okay", "silence", "got it".
+  - 3D tilt on every card when you move the mouse over it.
+
+ALSO NEW
+  - Browser webcam mode: face + hand tracking run in your browser (works with no extra downloads; a built-in 68-point
+    tracker is used if the 478-point MediaPipe face model cannot be fetched - run scripts\download_models.py for the best one).
+  - Personal drowsiness calibration, blink rate, micro-sleep counter, PERCLOS.
+  - "Are you awake?" challenge: if drowsiness stays high, solve a quick sum within 12 s or the loud alarm sounds.

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and local data
+.env
+*.db
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Models and datasets (downloaded by scripts\download_models.py)
+models/face_landmarker.task
+models/yolo/*.pt
+yolov8*.pt
+datasets/*
+!datasets/.gitkeep
