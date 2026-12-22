@@ -1,3 +1,4 @@
+import { wsUrl } from '../lib/api'
 import { useEffect, useRef, useState } from 'react'
 
 const HISTORY_S = 90       // seconds of history kept for the timeline
@@ -18,8 +19,7 @@ export default function useTelemetry() {
   useEffect(() => {
     let ws, timer, closed = false
     const connect = () => {
-      const proto = location.protocol === 'https:' ? 'wss' : 'ws'
-      ws = new WebSocket(`${proto}://${location.host}/ws`)
+      ws = new WebSocket(wsUrl())
       ws.onopen = () => setConnected(true)
       ws.onclose = () => {
         setConnected(false)

@@ -1,8 +1,9 @@
+import { API } from '../lib/api'
 import React, { useState } from 'react'
 
 export default function CameraFeed({ running, sessionId }) {
   const [err, setErr] = useState({})
-  const src = (w) => `/api/stream/${w}.mjpg?s=${sessionId ?? 0}`
+  const src = (w) => `${API}/api/stream/${w}.mjpg?s=${sessionId ?? 0}`
   const Feed = ({ which, cls, label }) => (
     <figure className={`feed ${cls}`}>
       {running && !err[which] ? (

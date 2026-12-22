@@ -1,3 +1,4 @@
+import { API } from './api'
 // Hand gestures in the browser (port of computer_vision/gesture.py): classify 21 landmarks, debounce, detect waves.
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
 
@@ -70,7 +71,7 @@ export async function loadHandEngine() {
   let lastErr
   for (const delegate of ['GPU', 'CPU']) {
     try {
-      const hl = await HandLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: '/api/models/hand_landmarker.task', delegate }, runningMode: 'VIDEO', numHands: 1,
+      const hl = await HandLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: API + '/api/models/hand_landmarker.task', delegate }, runningMode: 'VIDEO', numHands: 1,
         minHandDetectionConfidence: 0.35, minHandPresenceConfidence: 0.35, minTrackingConfidence: 0.35 })
       return (video, t) => { const r = hl.detectForVideo(video, t); return r.landmarks?.[0] ? r.landmarks[0].map((p) => [p.x, p.y]) : null }
     } catch (e) { lastErr = e }
