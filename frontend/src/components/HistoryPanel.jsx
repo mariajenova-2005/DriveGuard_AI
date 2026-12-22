@@ -1,4 +1,4 @@
-import { API } from '../lib/api'
+import { API, LOCAL } from '../lib/api'
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
@@ -18,7 +18,7 @@ export default function HistoryPanel({ refreshKey }) {
                   <td>{r.driver}</td>
                   <td>{new Date(r.started_at + 'Z').toLocaleString()}</td>
                   <td>{r.max_risk}</td><td>{r.avg_risk}</td><td>{r.alerts}</td>
-                  <td><a href={`${API}/api/sessions/${r.id}/export.csv`}>CSV</a></td>
+                  <td>{!LOCAL && <a href={`${API}/api/sessions/${r.id}/export.csv`}>CSV</a>}</td>
                 </tr>
               ))}
             </tbody>

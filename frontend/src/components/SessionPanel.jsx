@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import axios from 'axios'
+import { LOCAL } from '../lib/api'
 
 export default function SessionPanel({ status, onChange, voice, setVoice, defaultDriver }) {
   const [mode, setMode] = useState('browser')
@@ -38,8 +39,8 @@ export default function SessionPanel({ status, onChange, voice, setVoice, defaul
             <label>Source
               <select value={mode} onChange={(e) => setMode(e.target.value)}>
                 <option value="browser">Browser webcam (recommended – shows face points)</option>
-                <option value="simulate">Simulated drive (no camera)</option>
-                <option value="camera">Server cameras / video files (advanced)</option>
+                {!LOCAL && <option value="simulate">Simulated drive (no camera)</option>}
+                {!LOCAL && <option value="camera">Server cameras / video files (advanced)</option>}
               </select>
             </label>
             {mode === 'camera' && (<>

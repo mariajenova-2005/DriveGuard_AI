@@ -1,3 +1,4 @@
+import { LOCAL } from '../lib/api'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import { Fields, KINDS, errMsg, fileToDataUrl } from '../profile.jsx'
@@ -51,8 +52,9 @@ function AlertSetup() {
     <section className="card">
       <h2>🚨 Emergency alert delivery</h2>
       <p className="muted">After a suspected accident (or SOS / wave), your contact is alerted automatically unless you cancel within the countdown. Save your profile first.</p>
-      {st && <div className="g-status">{[['email', 'E-mail'], ['sms', 'SMS'], ['whatsapp', 'WhatsApp']].map(([k, n]) => <span key={k} className={`pill ${st[k] ? 'ok' : 'warn'}`}>{n}: {st[k] ? 'ready' : 'not set up'}</span>)}</div>}
-      {st && !st.email && !st.sms && <p className="form-err">No channel is configured, so alerts cannot reach your contact. Copy the “Emergency alerts” lines from .env.example into a file named .env, fill them in and restart the server.</p>}
+      {st && !st.local && <div className="g-status">{[['email', 'E-mail'], ['sms', 'SMS'], ['whatsapp', 'WhatsApp']].map(([k, n]) => <span key={k} className={`pill ${st[k] ? 'ok' : 'warn'}`}>{n}: {st[k] ? 'ready' : 'not set up'}</span>)}</div>}
+      {st?.local && <p className="muted">Online version: websites cannot send SMS or e-mail by themselves. When an accident is detected you get big one-tap WhatsApp / SMS / Call buttons for your contact. For fully automatic alerts, run the project on your laptop with the .env settings.</p>}
+      {st && !st.local && !st.email && !st.sms && <p className="form-err">No channel is configured, so alerts cannot reach your contact. Copy the “Emergency alerts” lines from .env.example into a file named .env, fill them in and restart the server.</p>}
       <div className="row"><button onClick={test}>📨 Send test alert now</button><span className="muted">{msg}</span></div>
       {log.length > 0 && <table className="a-log"><tbody>{log.slice(0, 6).map((l) => <tr key={l.id}><td>{new Date(l.at + 'Z').toLocaleString()}</td><td>{l.reason}</td><td>{l.results.map((r) => `${r.ok ? '✓' : '✗'} ${r.channel}`).join('  ')}</td></tr>)}</tbody></table>}
     </section>

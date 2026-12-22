@@ -22,8 +22,8 @@ export default function AccidentGuard({ tel, user, running }) {
     const pos = await new Promise((r) => navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => r(p.coords), () => r(null), { timeout: 3000 }) : r(null))
     try {
       const { data } = await axios.post('/api/account/emergency', { reason, lat: pos?.latitude ?? null, lng: pos?.longitude ?? null, risk: tel?.risk?.score ?? null, simulated: sim })
-      setRes({ ok: data.sent, contact: data.contact, results: data.results, sim })
-      speak(data.sent ? (sim ? 'Simulation: emergency alert would be sent now.' : `Emergency alert sent to ${data.contact}.`) : 'Warning. The emergency alert could not be delivered. Call your contact now.', true)
+      setRes({ ok: data.sent, contact: data.contact, results: data.results, sim, local: data.local })
+      speak(data.sent ? (sim ? 'Simulation: emergency alert would be sent now.' : `Emergency alert sent to ${data.contact}.`) : data.local ? `Emergency. Tap the screen to alert ${data.contact}, or call now.` : 'Warning. The emergency alert could not be delivered. Call your contact now.', true)
     } catch (e) { setRes({ ok: false, error: errMsg(e) }); speak('Warning. The emergency alert could not be sent.', true) }
   }
 
@@ -74,6 +74,7 @@ export default function AccidentGuard({ tel, user, running }) {
       {res && (
         <div className={`ag-result ${res.ok ? 'good' : 'bad'}`}>
           {res.error ? `⚠ ${res.error}` : res.ok ? `✅ ${res.sim ? 'Simulated alert for' : 'Alert sent to'} ${res.contact} (${res.results.filter((r) => r.ok).map((r) => r.channel).join(', ')})`
+            : res.local ? <>⚠ This online version cannot send automatically. Tap to alert {res.contact}: {res.results.map((r) => <a key={r.channel} href={r.url} target="_blank" rel="noreferrer" style={{ color: '#fff', marginRight: 12, fontWeight: 700 }}>{r.channel === 'call' ? '📞 Call' : r.channel === 'sms' ? '💬 SMS' : '🟢 WhatsApp'}</a>)}</>
             : `⚠ Alert NOT delivered: ${res.results.map((r) => `${r.channel} ${r.detail}`).join('; ')}. Set up e-mail/SMS (see .env.example) and call your contact.`}
         </div>
       )}

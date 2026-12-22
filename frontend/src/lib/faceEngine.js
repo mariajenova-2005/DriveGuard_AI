@@ -1,4 +1,4 @@
-import { API } from './api'
+import { API, LOCAL } from './api'
 // Face tracking in the browser. Preferred: MediaPipe FaceLandmarker (478 points, GPU). Fallback that needs no download:
 // face-api.js (68 points, weights bundled in /models/faceapi). Both return the same measurements.
 import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision'
@@ -30,7 +30,7 @@ export function measure(pts, W, H, map) {
 
 async function loadMediaPipe(log) {
   const fileset = await FilesetResolver.forVisionTasks('/mediapipe/wasm')
-  const urls = [API + '/api/models/face_landmarker.task', 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task']
+  const urls = [...(LOCAL ? [] : [API + '/api/models/face_landmarker.task']), 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task']
   let lastErr
   for (const url of urls) for (const delegate of ['GPU', 'CPU']) {
     try {

@@ -1,4 +1,5 @@
-import { wsUrl } from '../lib/api'
+import { wsUrl, LOCAL } from '../lib/api'
+import { localTelemetry } from '../lib/local'
 import { useEffect, useRef, useState } from 'react'
 
 const HISTORY_S = 90       // seconds of history kept for the timeline
@@ -18,6 +19,15 @@ export default function useTelemetry() {
 
   useEffect(() => {
     let ws, timer, closed = false
+    const onMsg = (m) => {
+      if (m.event === 'stopped') { setStopped(m); return }
+      setStopped(null); setTel(m)
+      if (m.t - lastSample.current >= SAMPLE_S) {
+        lastSample.current = m.t
+        setHistory((h) => [...h, { t: m.t, risk: m.risk.score, predicted: m.prediction.predicted_score, horizon: m.prediction.horizon_s, ready: m.prediction.ready }].filter((q) => q.t >= m.t - HISTORY_S))
+      }
+    }
+    if (LOCAL) { setConnected(true); return localTelemetry.subscribe(onMsg) }
     const connect = () => {
       ws = new WebSocket(wsUrl())
       ws.onopen = () => setConnected(true)
